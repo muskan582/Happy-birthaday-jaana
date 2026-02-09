@@ -1,0 +1,1296 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday My Love 💖</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;600;700&family=Dancing+Script:wght@400;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            background: #0a0a0a;
+            color: #fff;
+        }
+
+        /* Three.js Canvas */
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 40px 20px;
+            z-index: 10;
+        }
+
+        .content-wrapper {
+            max-width: 1200px;
+            width: 100%;
+            z-index: 10;
+            position: relative;
+        }
+
+        /* Page 1 - 3D Intro */
+        #page1 {
+            background: radial-gradient(ellipse at center, #1a0033 0%, #0a0a0a 100%);
+        }
+
+        .intro-content {
+            text-align: center;
+            animation: fadeInScale 2s ease-out;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.8) translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .intro-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 8vw, 7rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 30px;
+            animation: gradientShift 5s ease infinite;
+            background-size: 200% 200%;
+            letter-spacing: 2px;
+            text-shadow: 0 0 80px rgba(102, 126, 234, 0.5);
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .intro-content .subtitle {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.5rem, 4vw, 3rem);
+            color: #f093fb;
+            margin: 20px 0;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .intro-content .date {
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            color: #b8b8d1;
+            margin-top: 20px;
+            letter-spacing: 3px;
+            opacity: 0;
+            animation: fadeIn 2s ease-out 1s forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        /* Animated Particles Text */
+        .particle-text {
+            font-size: clamp(1rem, 2.5vw, 1.5rem);
+            color: #fff;
+            margin-top: 50px;
+            padding: 20px 40px;
+            background: rgba(102, 126, 234, 0.1);
+            border: 2px solid rgba(102, 126, 234, 0.3);
+            border-radius: 50px;
+            display: inline-block;
+            backdrop-filter: blur(10px);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(102, 126, 234, 0.3); }
+            50% { transform: scale(1.05); box-shadow: 0 0 40px rgba(102, 126, 234, 0.6); }
+        }
+
+        /* Page 2 - Our Journey */
+        #page2 {
+            background: radial-gradient(ellipse at center, #1a1a2e 0%, #0a0a0a 100%);
+        }
+
+        .journey-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            text-align: center;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 60px;
+            animation: slideInDown 1s ease-out;
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .timeline {
+            position: relative;
+            padding: 40px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(180deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 80px;
+            position: relative;
+            opacity: 0;
+            animation: slideIn 1s ease-out forwards;
+        }
+
+        .timeline-item:nth-child(1) { animation-delay: 0.2s; }
+        .timeline-item:nth-child(2) { animation-delay: 0.4s; }
+        .timeline-item:nth-child(3) { animation-delay: 0.6s; }
+        .timeline-item:nth-child(4) { animation-delay: 0.8s; }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            width: 45%;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(102, 126, 234, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 60px rgba(102, 126, 234, 0.3);
+            border-color: rgba(102, 126, 234, 0.6);
+        }
+
+        .timeline-icon {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            border: 5px solid #0a0a0a;
+            box-shadow: 0 0 30px rgba(102, 126, 234, 0.6);
+            z-index: 2;
+        }
+
+        .timeline-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.5rem, 3vw, 2.2rem);
+            color: #f093fb;
+            margin-bottom: 15px;
+        }
+
+        .timeline-content p {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            line-height: 1.8;
+            color: #b8b8d1;
+        }
+
+        /* Page 3 - Shayari */
+        #page3 {
+            background: radial-gradient(ellipse at center, #16213e 0%, #0a0a0a 100%);
+        }
+
+        .shayari-container {
+            text-align: center;
+        }
+
+        .shayari-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 60px;
+            animation: slideInDown 1s ease-out;
+        }
+
+        .shayari-box {
+            background: linear-gradient(135deg, rgba(79, 172, 254, 0.1) 0%, rgba(0, 242, 254, 0.1) 100%);
+            padding: 60px 40px;
+            border-radius: 30px;
+            border: 3px solid rgba(79, 172, 254, 0.3);
+            backdrop-filter: blur(15px);
+            margin-bottom: 50px;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 1.5s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .shayari-box::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 30px;
+            font-size: 150px;
+            color: rgba(79, 172, 254, 0.2);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .shayari-box::after {
+            content: '"';
+            position: absolute;
+            bottom: -80px;
+            right: 30px;
+            font-size: 150px;
+            color: rgba(79, 172, 254, 0.2);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .shayari-line {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.3rem, 3vw, 2.2rem);
+            line-height: 2.2;
+            color: #fff;
+            margin: 20px 0;
+            opacity: 0;
+            animation: fadeInLine 1s ease-out forwards;
+        }
+
+        .shayari-line:nth-child(1) { animation-delay: 0.5s; }
+        .shayari-line:nth-child(2) { animation-delay: 1s; }
+        .shayari-line:nth-child(3) { animation-delay: 1.5s; }
+        .shayari-line:nth-child(4) { animation-delay: 2s; }
+
+        @keyframes fadeInLine {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Page 4 - Our Qualities */
+        #page4 {
+            background: radial-gradient(ellipse at center, #2d1b4e 0%, #0a0a0a 100%);
+        }
+
+        .qualities-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            text-align: center;
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 60px;
+            animation: slideInDown 1s ease-out;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .quality-card {
+            background: linear-gradient(135deg, rgba(250, 112, 154, 0.15) 0%, rgba(254, 225, 64, 0.15) 100%);
+            padding: 50px 30px;
+            border-radius: 25px;
+            text-align: center;
+            border: 3px solid rgba(250, 112, 154, 0.3);
+            backdrop-filter: blur(10px);
+            transition: all 0.5s ease;
+            animation: fadeInUp 1s ease-out backwards;
+        }
+
+        .quality-card:nth-child(1) { animation-delay: 0.2s; }
+        .quality-card:nth-child(2) { animation-delay: 0.4s; }
+
+        .quality-card:hover {
+            transform: translateY(-20px) scale(1.05);
+            box-shadow: 0 30px 80px rgba(250, 112, 154, 0.4);
+            border-color: rgba(250, 112, 154, 0.8);
+        }
+
+        .quality-card .icon {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            display: block;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .quality-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            color: #fee140;
+            margin-bottom: 20px;
+        }
+
+        .quality-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .quality-list li {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: #ffd4e5;
+            margin: 15px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .quality-list li::before {
+            content: '✨';
+            position: absolute;
+            left: 0;
+        }
+
+        .balance-text {
+            background: linear-gradient(135deg, rgba(250, 112, 154, 0.2) 0%, rgba(254, 225, 64, 0.2) 100%);
+            padding: 40px;
+            border-radius: 20px;
+            border: 3px solid rgba(250, 112, 154, 0.4);
+            backdrop-filter: blur(10px);
+            text-align: center;
+            animation: fadeInUp 1.5s ease-out;
+        }
+
+        .balance-text h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            color: #fee140;
+            margin-bottom: 20px;
+        }
+
+        .balance-text p {
+            font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+            line-height: 2;
+            color: #ffd4e5;
+        }
+
+        /* Page 5 - Photo Gallery */
+        #page5 {
+            background: radial-gradient(ellipse at center, #1a1a3e 0%, #0a0a0a 100%);
+        }
+
+        .gallery-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 60px;
+            animation: slideInDown 1s ease-out;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .photo-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%);
+            border: 3px solid rgba(102, 126, 234, 0.4);
+            backdrop-filter: blur(10px);
+            transition: all 0.5s ease;
+            animation: fadeInUp 1s ease-out backwards;
+            cursor: pointer;
+        }
+
+        .photo-item:nth-child(1) { animation-delay: 0.1s; }
+        .photo-item:nth-child(2) { animation-delay: 0.2s; }
+        .photo-item:nth-child(3) { animation-delay: 0.3s; }
+        .photo-item:nth-child(4) { animation-delay: 0.4s; }
+        .photo-item:nth-child(5) { animation-delay: 0.5s; }
+        .photo-item:nth-child(6) { animation-delay: 0.6s; }
+
+        .photo-item:hover {
+            transform: scale(1.1) rotate(3deg);
+            box-shadow: 0 30px 80px rgba(102, 126, 234, 0.5);
+            border-color: rgba(102, 126, 234, 0.8);
+            z-index: 10;
+        }
+
+        .photo-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .photo-placeholder .icon {
+            font-size: 4rem;
+            margin-bottom: 15px;
+        }
+
+        .photo-placeholder p {
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .photo-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+
+        .photo-img.active {
+            display: block;
+        }
+
+        .photo-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            padding: 20px;
+            color: #fff;
+            text-align: center;
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .photo-item:hover .photo-caption {
+            transform: translateY(0);
+        }
+
+        .upload-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            color: #fff;
+            font-size: 0.9rem;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .upload-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.5);
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        /* Page 6 - Final Message */
+        #page6 {
+            background: radial-gradient(ellipse at center, #3d1f4e 0%, #0a0a0a 100%);
+        }
+
+        .final-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            text-align: center;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 60px;
+            animation: slideInDown 1s ease-out;
+        }
+
+        .final-message-box {
+            background: linear-gradient(135deg, rgba(240, 147, 251, 0.1) 0%, rgba(245, 87, 108, 0.1) 100%);
+            padding: 60px 50px;
+            border-radius: 30px;
+            border: 3px solid rgba(240, 147, 251, 0.4);
+            backdrop-filter: blur(15px);
+            text-align: center;
+            animation: fadeInUp 1.5s ease-out;
+        }
+
+        .final-message-box .heart-icon {
+            font-size: 5rem;
+            margin-bottom: 30px;
+            display: inline-block;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.2); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.1); }
+        }
+
+        .final-message-box p {
+            font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+            line-height: 2.2;
+            color: #ffd4e5;
+            margin: 25px 0;
+        }
+
+        .final-message-box .highlight {
+            color: #f093fb;
+            font-weight: 700;
+            font-size: 1.2em;
+        }
+
+        .signature {
+            margin-top: 50px;
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            color: #f5576c;
+        }
+
+        .cake-animation {
+            margin: 40px 0;
+            font-size: 6rem;
+            animation: rotate 3s ease-in-out infinite;
+        }
+
+        @keyframes rotate {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        /* Navigation */
+        .nav-container {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+            display: flex;
+            gap: 15px;
+            background: rgba(10, 10, 10, 0.8);
+            padding: 15px 25px;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(102, 126, 234, 0.3);
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            color: #fff;
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(102, 126, 234, 0.6);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .page-indicator {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(102, 126, 234, 0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .dot.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            width: 30px;
+            border-radius: 10px;
+        }
+
+        /* Music Toggle */
+        .music-btn {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            z-index: 100;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            color: #fff;
+            font-size: 1.8rem;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(240, 147, 251, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .music-btn:hover {
+            transform: scale(1.1) rotate(15deg);
+            box-shadow: 0 8px 30px rgba(240, 147, 251, 0.7);
+        }
+
+        /* Scroll Indicator */
+        .scroll-hint {
+            position: absolute;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+            animation: bounceUpDown 2s infinite;
+            z-index: 10;
+        }
+
+        @keyframes bounceUpDown {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        /* Loading Screen */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            animation: fadeOutLoader 1s ease-out 2.5s forwards;
+        }
+
+        @keyframes fadeOutLoader {
+            to {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+
+        .loader-heart {
+            font-size: 6rem;
+            animation: heartbeat 1s infinite;
+            margin-bottom: 30px;
+        }
+
+        .loader-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            color: #fff;
+            animation: fadeIn 2s ease-out;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 30px;
+            }
+
+            .timeline-item {
+                flex-direction: column !important;
+                padding-left: 80px;
+            }
+
+            .timeline-content {
+                width: 100%;
+            }
+
+            .timeline-icon {
+                left: 30px;
+            }
+
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-container {
+                bottom: 20px;
+                padding: 10px 15px;
+            }
+
+            .nav-btn {
+                padding: 10px 20px;
+            }
+
+            .music-btn {
+                top: 20px;
+                right: 20px;
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, #764ba2 0%, #f093fb 100%);
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loader">
+        <div class="loader-heart">💖</div>
+        <div class="loader-text">Creating magic for you...</div>
+    </div>
+
+    <!-- Three.js Canvas -->
+    <div id="canvas-container"></div>
+
+    <!-- Music Toggle -->
+    <button class="music-btn" id="musicBtn" onclick="toggleMusic()">🎵</button>
+
+    <!-- Page 1: Intro -->
+    <div class="page" id="page1">
+        <div class="content-wrapper">
+            <div class="intro-content">
+                <h1>Happy Birthday</h1>
+                <div class="subtitle">My Dearest Love 💖</div>
+                <div class="date">A Special Day for a Special Person</div>
+                <div class="particle-text">✨ Scroll to Begin Our Journey ✨</div>
+            </div>
+        </div>
+        <div class="scroll-hint">Scroll Down ↓</div>
+    </div>
+
+    <!-- Page 2: Our Journey -->
+    <div class="page" id="page2" style="display: none;">
+        <div class="content-wrapper">
+            <h2 class="journey-title">Our Beautiful Journey 💕</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Office Colleagues</h3>
+                        <p>It all started in the office where we were just two professionals working together. Little did we know that this was the beginning of something extraordinary.</p>
+                    </div>
+                    <div class="timeline-icon">🏢</div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Building Connection</h3>
+                        <p>Coffee breaks turned into long conversations. Work discussions evolved into sharing dreams. We discovered we had more in common than just deadlines.</p>
+                    </div>
+                    <div class="timeline-icon">☕</div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Best Friends</h3>
+                        <p>You became my confidant, my support system, and the person I wanted to share every moment with. Our friendship grew deeper every single day.</p>
+                    </div>
+                    <div class="timeline-icon">🤝</div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Soulmates Forever</h3>
+                        <p>From colleagues to soulmates - our journey has been nothing short of magical. You complete me in ways I never imagined possible. Together, we're unstoppable!</p>
+                    </div>
+                    <div class="timeline-icon">❤️</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 3: Shayari -->
+    <div class="page" id="page3" style="display: none;">
+        <div class="content-wrapper">
+            <div class="shayari-container">
+                <h2 class="shayari-title">Words from My Heart 💌</h2>
+                <div class="shayari-box">
+                    <div class="shayari-line">We met as colleagues in an office space divine,</div>
+                    <div class="shayari-line">You became the reason my heart skipped a line.</div>
+                    <div class="shayari-line">I'm the fighter, you're the calm in the storm,</div>
+                    <div class="shayari-line">Together we create a love so warm.</div>
+                </div>
+                
+                <div class="shayari-box" style="animation-delay: 0.5s;">
+                    <div class="shayari-line">I'm childish and wild, you're mature and wise,</div>
+                    <div class="shayari-line">Your smile is the most precious prize.</div>
+                    <div class="shayari-line">In your arms, I've found my home,</div>
+                    <div class="shayari-line">With you, I never feel alone.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 4: Our Qualities -->
+    <div class="page" id="page4" style="display: none;">
+        <div class="content-wrapper">
+            <h2 class="qualities-title">We Complete Each Other ⚖️</h2>
+            <div class="comparison-grid">
+                <div class="quality-card">
+                    <span class="icon">👧</span>
+                    <h3>Me: The Fighter</h3>
+                    <ul class="quality-list">
+                        <li>A little childish & playful</li>
+                        <li>Quick to fight but quicker to love</li>
+                        <li>Spontaneous & adventurous</li>
+                        <li>Wear my heart on my sleeve</li>
+                        <li>Your little troublemaker 😊</li>
+                    </ul>
+                </div>
+                
+                <div class="quality-card">
+                    <span class="icon">🧔</span>
+                    <h3>You: The Mature One</h3>
+                    <ul class="quality-list">
+                        <li>Calm & composed</li>
+                        <li>Responsible & dependable</li>
+                        <li>Patient with my tantrums</li>
+                        <li>My rock in tough times</li>
+                        <li>Perfect in every way 💫</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="balance-text">
+                <h3>Perfect Balance ✨</h3>
+                <p>Where I bring the chaos, you bring the calm. Where I'm impulsive, you're thoughtful. Where I'm childish, you're mature. But together, we create the perfect harmony. You balance my fire with your wisdom, and I bring color to your world. This is what makes us so special - we're not perfect individually, but together, we're everything. 💑</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 5: Photo Gallery -->
+    <div class="page" id="page5" style="display: none;">
+        <div class="content-wrapper">
+            <h2 class="gallery-title">Our Precious Memories 📸</h2>
+            <div class="photo-grid">
+
+  <div class="photo-item">
+    <img src="assets/chotu.jpeg" class="photo-img active" alt="Our First Picture Together">
+    <div class="photo-caption">Our First Picture Together</div>
+  </div>
+
+  <div class="photo-item">
+    <img src="assets/chotu1.jpeg" class="photo-img active" alt="A Special Moment">
+    <div class="photo-caption">A Special Moment</div>
+  </div>
+
+  <div class="photo-item">
+    <img src="assets/chotu3.jpeg" class="photo-img active" alt="Making Memories">
+    <div class="photo-caption">Making Memories</div>
+  </div>
+
+  <div class="photo-item">
+    <img src="assets/chotu4.jpg" class="photo-img active" alt="Our Adventure">
+    <div class="photo-caption">Our Adventure</div>
+  </div>
+
+  <div class="photo-item">
+    <img src="assets/chotu5.jpg" class="photo-img active" alt="Celebrations Together">
+    <div class="photo-caption">Celebrations Together</div>
+  </div>
+
+  <div class="photo-item">
+    <img src="assets/chotu6.jpg" class="photo-img active" alt="Forever & Always">
+    <div class="photo-caption">Forever & Always</div>
+  </div>
+
+</div>
+
+        </div>
+    </div>
+
+    <!-- Page 6: Final Message -->
+    <div class="page" id="page6" style="display: none;">
+        <div class="content-wrapper">
+            <h2 class="final-title">My Message to You 💝</h2>
+            <div class="final-message-box">
+                <div class="heart-icon">💖</div>
+                
+                <p>My Dearest Love,</p>
+                
+                <p>On this special day, I want you to know how incredibly <span class="highlight">blessed and grateful</span> I am to have you in my life.</p>
+                
+                <p>You are not just my boyfriend – you are my <span class="highlight">best friend, my partner, my safe place, and my forever person</span>.</p>
+                
+                <p>Thank you for being so <span class="highlight">patient with my childish ways</span>, for handling my mood swings with grace, for being the mature one when I'm being stubborn, and for loving me exactly as I am.</p>
+                
+                <p>From the moment we went from being office colleagues to soulmates, my life has been filled with more <span class="highlight">love, laughter, and happiness</span> than I ever thought possible.</p>
+                
+                <div class="cake-animation">🎂</div>
+                
+                <p style="font-size: 1.8em; margin: 40px 0;">Happy Birthday, My Love! 🎉</p>
+                
+                <p>May this year bring you all the joy, success, and love that you deserve. I promise to always be by your side – through every adventure, every challenge, and every beautiful moment.</p>
+                
+                <p>Here's to many more years of love, laughter, and creating magical memories together! 🥂</p>
+                
+                <p style="margin-top: 40px; font-size: 1.3em;">I love you more than words can ever express! 💕</p>
+                
+                <div class="signature">
+                    Forever Yours,<br>
+                    Your Little Fighter 🌹
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="nav-container">
+        <button class="nav-btn" id="prevBtn" onclick="prevPage()" disabled>← Prev</button>
+        <div class="page-indicator">
+            <div class="dot active" onclick="goToPage(1)"></div>
+            <div class="dot" onclick="goToPage(2)"></div>
+            <div class="dot" onclick="goToPage(3)"></div>
+            <div class="dot" onclick="goToPage(4)"></div>
+            <div class="dot" onclick="goToPage(5)"></div>
+            <div class="dot" onclick="goToPage(6)"></div>
+        </div>
+        <button class="nav-btn" id="nextBtn" onclick="nextPage()">Next →</button>
+    </div>
+
+    <script>
+        // Image Upload Function
+        function loadImage(num) {
+            const file = document.getElementById('file' + num).files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = document.getElementById('img' + num);
+                    const placeholder = document.getElementById('placeholder' + num);
+                    img.src = e.target.result;
+                    img.classList.add('active');
+                    placeholder.style.display = 'none';
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Three.js Scene Setup
+        let scene, camera, renderer, particles, hearts3D = [];
+        
+        function initThreeJS() {
+            const container = document.getElementById('canvas-container');
+            
+            // Scene
+            scene = new THREE.Scene();
+            
+            // Camera
+            camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.z = 50;
+            
+            // Renderer
+            renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(window.devicePixelRatio);
+            container.appendChild(renderer.domElement);
+            
+            // Particle System
+            const particlesGeometry = new THREE.BufferGeometry();
+            const particlesCount = 2000;
+            const posArray = new Float32Array(particlesCount * 3);
+            
+            for (let i = 0; i < particlesCount * 3; i++) {
+                posArray[i] = (Math.random() - 0.5) * 100;
+            }
+            
+            particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+            
+            const particlesMaterial = new THREE.PointsMaterial({
+                size: 0.15,
+                color: 0x667eea,
+                transparent: true,
+                opacity: 0.8,
+                blending: THREE.AdditiveBlending
+            });
+            
+            particles = new THREE.Points(particlesGeometry, particlesMaterial);
+            scene.add(particles);
+            
+            // Create 3D Hearts
+            createFloatingHearts();
+            
+            // Animation Loop
+            animate();
+        }
+        
+        function createFloatingHearts() {
+            const heartShape = new THREE.Shape();
+            heartShape.moveTo(0, 0);
+            heartShape.bezierCurveTo(0, -0.3, -0.6, -0.3, -0.6, 0);
+            heartShape.bezierCurveTo(-0.6, 0.3, 0, 0.6, 0, 1);
+            heartShape.bezierCurveTo(0, 0.6, 0.6, 0.3, 0.6, 0);
+            heartShape.bezierCurveTo(0.6, -0.3, 0, -0.3, 0, 0);
+            
+            const extrudeSettings = {
+                depth: 0.3,
+                bevelEnabled: true,
+                bevelSegments: 2,
+                steps: 2,
+                bevelSize: 0.1,
+                bevelThickness: 0.1
+            };
+            
+            for (let i = 0; i < 15; i++) {
+                const geometry = new THREE.ExtrudeGeometry(heartShape, extrudeSettings);
+                const material = new THREE.MeshPhongMaterial({
+                    color: Math.random() > 0.5 ? 0xf093fb : 0xf5576c,
+                    emissive: 0xff006f,
+                    emissiveIntensity: 0.3,
+                    shininess: 100
+                });
+                
+                const heart = new THREE.Mesh(geometry, material);
+                heart.position.x = (Math.random() - 0.5) * 80;
+                heart.position.y = (Math.random() - 0.5) * 80;
+                heart.position.z = (Math.random() - 0.5) * 50;
+                heart.rotation.z = Math.random() * Math.PI;
+                heart.scale.set(2, 2, 2);
+                
+                heart.userData = {
+                    speedY: 0.02 + Math.random() * 0.03,
+                    speedRotation: 0.01 + Math.random() * 0.02
+                };
+                
+                hearts3D.push(heart);
+                scene.add(heart);
+            }
+            
+            // Lighting
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+            scene.add(ambientLight);
+            
+            const pointLight = new THREE.PointLight(0xf093fb, 1, 100);
+            pointLight.position.set(10, 10, 10);
+            scene.add(pointLight);
+        }
+        
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            // Rotate particles
+            particles.rotation.y += 0.001;
+            particles.rotation.x += 0.0005;
+            
+            // Animate 3D hearts
+            hearts3D.forEach(heart => {
+                heart.position.y += heart.userData.speedY;
+                heart.rotation.y += heart.userData.speedRotation;
+                heart.rotation.x += heart.userData.speedRotation * 0.5;
+                
+                if (heart.position.y > 50) {
+                    heart.position.y = -50;
+                }
+            });
+            
+            renderer.render(scene, camera);
+        }
+        
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+        
+        // Initialize Three.js
+        initThreeJS();
+        
+        // Page Navigation
+        let currentPage = 1;
+        const totalPages = 6;
+        
+        function showPage(pageNum) {
+            // Hide all pages
+            for (let i = 1; i <= totalPages; i++) {
+                document.getElementById('page' + i).style.display = 'none';
+            }
+            
+            // Show current page
+            document.getElementById('page' + pageNum).style.display = 'flex';
+            
+            // Update dots
+            document.querySelectorAll('.dot').forEach((dot, index) => {
+                dot.classList.toggle('active', index + 1 === pageNum);
+            });
+            
+            // Update buttons
+            document.getElementById('prevBtn').disabled = pageNum === 1;
+            document.getElementById('nextBtn').disabled = pageNum === totalPages;
+            
+            if (pageNum === totalPages) {
+                document.getElementById('nextBtn').textContent = '🎉 Finish';
+            } else {
+                document.getElementById('nextBtn').textContent = 'Next →';
+            }
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        function nextPage() {
+            if (currentPage < totalPages) {
+                currentPage++;
+                showPage(currentPage);
+            }
+        }
+        
+        function prevPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                showPage(currentPage);
+            }
+        }
+        
+        function goToPage(pageNum) {
+            currentPage = pageNum;
+            showPage(currentPage);
+        }
+        
+        // Music Toggle
+        let musicPlaying = false;
+        function toggleMusic() {
+            musicPlaying = !musicPlaying;
+            const btn = document.getElementById('musicBtn');
+            btn.textContent = musicPlaying ? '🔊' : '🔇';
+            // You can add actual audio here
+        }
+        
+        // Keyboard Navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextPage();
+            if (e.key === 'ArrowLeft') prevPage();
+        });
+        
+        // Touch Swipe Navigation (Mobile)
+        let touchStartX = 0;
+        let touchEndX = 0;
+        
+        document.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+        
+        document.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+        
+        function handleSwipe() {
+            if (touchEndX < touchStartX - 50) nextPage();
+            if (touchEndX > touchStartX + 50) prevPage();
+        }
+        
+        // GSAP Animations on scroll
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            particles.rotation.y = scrollY * 0.001;
+        });
+        
+        // Initialize
+        showPage(1);
+    </script>
+</body>
+</html>
